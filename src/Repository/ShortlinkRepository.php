@@ -29,7 +29,8 @@ class ShortlinkRepository extends ServiceEntityRepository
      */
     public function findRouteCandidatesByAlias(string $alias)
     {
-        $ids = $this->hashids->decode($alias);
+        // Every URL is matched here, only alphanumeric strings can be a hash
+        $ids = ctype_alnum($alias) ? $this->hashids->decode($alias) : [];
 
         return $this->getEntityManager()
             ->createQuery(/** @lang DQL */ "
